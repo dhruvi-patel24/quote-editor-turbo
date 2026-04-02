@@ -1,0 +1,16 @@
+<%= form_with model: quote, class: "quote form" do |f| %>
+
+  <% if quote.errors.any? %>
+    <div class="error-message">
+      <%= quote.errors.full_messages.to_sentence.capitalize %>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :name %>
+    <%= f.text_field :name, autofocus: true %>
+  </div>
+
+  <%= f.submit "Save", class: "btn btn--secondary" %>
+
+<% end %>

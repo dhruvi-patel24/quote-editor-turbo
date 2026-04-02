@@ -1,6 +1,6 @@
 class QuotesController < ApplicationController
 
-  before_action :set_quote, only: [:create, :edit, :update, :destroy]
+  before_action :set_quote, only: [:show, :edit, :update, :destroy]
 
   def index
     @quotes = Quote.all
@@ -11,11 +11,16 @@ class QuotesController < ApplicationController
   end
 
   def create
+    @quote = Quote.new(quote_params)
+
     if @quote.save
       redirect_to root_path, notice: 'Quote created successfully.'
     else
-      redirect_to :new
+      redirect_to :new, status: :unprocessable_entity
     end
+  end
+
+  def show
   end
 
   def edit
@@ -25,7 +30,7 @@ class QuotesController < ApplicationController
     if @quote.update(quote_params)
       redirect_to root_path, notice: 'Quote updated succesfully.'
     else
-      redirect_to :edit
+      redirect_to :edit, status: :unprocessable_entity
     end
   end
 
@@ -37,7 +42,7 @@ class QuotesController < ApplicationController
   private
 
   def set_quote
-    Quote.find(params[:id])
+    @quote = Quote.find(params[:id])
   end
 
   def quote_params
