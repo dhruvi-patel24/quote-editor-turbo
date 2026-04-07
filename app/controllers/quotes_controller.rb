@@ -36,7 +36,10 @@ class QuotesController < ApplicationController
 
   def destroy
     @quote.destroy
-    redirect_to root_path, notice: 'Quote deleted successfully.'
+    respond_to do |format|
+      format.html { redirect_to root_path, notice: 'Quote deleted successfully.' }
+      format.turbo_stream
+    end
   end
 
   private
