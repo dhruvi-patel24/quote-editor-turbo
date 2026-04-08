@@ -11,7 +11,7 @@
     <%= f.label :name %>
     <%= f.text_field :name, autofocus: true %>
   </div>
-
+  <%= link_to "Cancel", quotes_path, class: "btn btn--light" %>
   <%= f.submit "Save", class: "btn btn--secondary" %>
 
 <% end %>

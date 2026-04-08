@@ -3,7 +3,7 @@ class QuotesController < ApplicationController
   before_action :set_quote, only: [:show, :edit, :update, :destroy]
 
   def index
-    @quotes = Quote.all
+    @quotes = Quote.ordered
   end
 
   def new
@@ -14,7 +14,10 @@ class QuotesController < ApplicationController
     @quote = Quote.new(quote_params)
 
     if @quote.save
-      redirect_to root_path, notice: 'Quote created successfully.'
+      respond_to do |format|
+        format.html { redirect_to root_path, notice: 'Quote created successfully.' }
+        format.turbo_stream
+      end
     else
       redirect_to :new, status: :unprocessable_entity
     end
