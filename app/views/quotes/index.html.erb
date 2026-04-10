@@ -1,6 +1,7 @@
 <%# app/views/quotes/index.html.erb %>
 
 <main class="container">
+  <%= turbo_stream_from "quotes" %>
   <div class="header">
     <h1>Quotes</h1>
     <%= link_to "New quote", 

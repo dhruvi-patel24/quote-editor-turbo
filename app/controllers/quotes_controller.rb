@@ -15,11 +15,11 @@ class QuotesController < ApplicationController
 
     if @quote.save
       respond_to do |format|
-        format.html { redirect_to root_path, notice: 'Quote created successfully.' }
+        format.html { redirect_to root_path, notice: "Quote was successfully created." }
         format.turbo_stream
       end
     else
-      redirect_to :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -31,9 +31,12 @@ class QuotesController < ApplicationController
 
   def update
     if @quote.update(quote_params)
-      redirect_to root_path, notice: 'Quote updated succesfully.'
+      respond_to do |format|
+        format.html { redirect_to root_path, notice: "Quote was successfully updated." }
+        format.turbo_stream
+      end
     else
-      redirect_to :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 

@@ -1,6 +1,6 @@
 <%# app/views/quotes/_quote.html.erb %>
 
-<%= turbo_frame_tag quote do %>
+<%= turbo_frame_tag dom_id(quote) do %>
   <div class="quote">
     <%= link_to quote.name, 
                   quote_path(quote),
